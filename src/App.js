@@ -1,23 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
 
 function App() {
+  const [user, setUser] = useState("Guest");
+
+  useEffect(() => {
+    if (user !== "Guest") {
+      console.log("User changed to " + user);
+    }
+  }, [user]);
+
+  function handleClick() {
+    setUser("Alice");
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="container d-flex justify-content-center align-items-center vh-100">
+      <div className="card shadow p-4 text-center" style={{ width: "350px" }}>
+        
+        <h2 className="mb-4">
+          Welcome, <span className="text-primary">{user}</span>!
+        </h2>
+
+        <button 
+          className="btn btn-primary"
+          onClick={handleClick}
         >
-          Learn React
-        </a>
-      </header>
+          Login as Alice
+        </button>
+
+      </div>
     </div>
   );
 }
